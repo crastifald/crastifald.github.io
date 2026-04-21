@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cras.card</title>
+  <meta name="description" content="link in bio crastifald" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #f6f0e7;
+      --bg-mid: #efe4d5;
+      --bg-bottom: #e2d7c5;
+      --card-bg: rgba(255, 250, 243, 0.56);
+      --card-border: rgba(176, 146, 110, 0.24);
+      --text: #594638;
+      --muted: #876d5c;
+      --button-bg: rgba(244, 232, 215, 0.66);
+      --button-bg-hover: rgba(248, 238, 222, 0.88);
+      --shadow: 0 18px 42px rgba(108, 79, 54, 0.14);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --max-width: 780px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      padding: 34px 16px 48px;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 54%, var(--bg-bottom) 100%);
+    }
+
+    .page {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .profile,
+    .pinterest-shell {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .profile > *,
+    .pinterest-shell > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile::after,
+    .pinterest-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.52);
+    }
+
+    .container-decor {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: fill;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .decor-top,
+    .decor-bottom {
+      inset: 0;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .avatar-button {
+      width: 106px;
+      height: 106px;
+      flex: 0 0 106px;
+      padding: 0;
+      border: 1px solid rgba(189, 158, 121, 0.28);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.52);
+      box-shadow: 0 10px 26px rgba(143, 111, 83, 0.16);
+      cursor: pointer;
+      overflow: hidden;
+      display: block;
+    }
+
+    .avatar-button img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-text {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Comfortaa', sans-serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+      line-height: 1.05;
+      font-weight: 666;
+      letter-spacing: -0.03em;
+      color: #5b4638;
+      word-break: break-word;
+    }
+
+    .tagline {
+      margin: 6px 9px 0;
+      font-size: 1.03rem;
+      line-height: 1.38;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .links {
+      display: grid;
+      gap: 15px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .link-btn {
+      position: relative;
+      width: 100%;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      text-decoration: none;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0.10) 100%),
+        var(--button-bg);
+      border: 1px solid rgba(188, 156, 116, 0.24);
+      box-shadow: 0 14px 34px rgba(122, 90, 60, 0.12);
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.14) 100%),
+        var(--button-bg-hover);
+      box-shadow: 0 18px 38px rgba(122, 90, 60, 0.16);
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      border: 1px solid rgba(255,255,255,0.34);
+      pointer-events: none;
+    }
+
+    .btn-vine-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      border-radius: inherit;
+      transition: transform 0.16s ease;
+    }
+
+    .link-btn:hover .btn-vine-overlay {
+      transform: translateY(-2px);
+    }
+
+    .link-btn span {
+      position: relative;
+      z-index: 2;
+      display: block;
+      line-height: 1.2;
+      transform: translateY(1px);
+    }
+
+    .pinterest-shell {
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .pinterest-label {
+      margin: 0 0 12px;
+      text-align: center;
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.3rem;
+      color: #7c634e;
+      letter-spacing: 0.04em;
+    }
+
+    .pinterest-wrap,
+    .pinterest-board {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .credit {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: rgba(110, 86, 70, 0.82);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 12px 30px;
+      }
+
+      .profile {
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .avatar-button {
+        width: 84px;
+        height: 84px;
+        flex-basis: 84px;
+      }
+
+      h1 {
+        font-size: 1.68rem;
+      }
+
+      .tagline {
+        font-size: 0.98rem;
+      }
+
+      .links {
+        gap: 12px;
+      }
+
+      .link-btn {
+        min-height: 72px;
+        padding: 14px 18px;
+        font-size: 0.96rem;
+      }
+
+      .pinterest-shell {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="profile">
+      <img class="container-decor decor-top" src="topwebsitedesign.png" alt="">
+      <button
+        class="avatar-button"
+        type="button"
+        id="avatarToggle"
+        aria-label="Переключить аватар"
+        title="Нажми, чтобы переключить аватар"
+      >
+        <img src="avatar.png" alt="Аватар Crastifald" />
+      </button>
+      <div class="profile-text">
+        <h1>Crastifald "Крастифальд"</h1>
+        <p class="tagline">так себе шутник</p>
+      </div>
+    </section>
+
+    <section class="links">
+      <a class="link-btn" href="https://www.twitch.tv/crastifald" target="_blank" rel="noopener noreferrer">
+        <img class="btn-vine-overlay" src="buttomsite1.png" alt="">
+        <span>твич канал</span>
+      </a>
+      <a class="link-btn" href="https://t.me/crastifald" target="_blank" rel="noopener noreferrer">
+        <img class="btn-vine-overlay" src="buttomsite2.png" alt="">
+        <span>основной тг канал</span>
+      </a>
+      <a class="link-btn" href="https://t.me/crasart" target="_blank" rel="noopener noreferrer">
+        <img class="btn-vine-overlay" src="buttomsite3.png" alt="">
+        <span>тг канал моего творчества</span>
+      </a>
+      <a class="link-btn" href="https://t.me/+6D4XerG0wRE5NTEy" target="_blank" rel="noopener noreferrer">
+        <img class="btn-vine-overlay" src="buttomsite4.png" alt="">
+        <span>дневник непристойных мыслей</span>
+      </a>
+    </section>
+
+    <section class="pinterest-shell" aria-label="Pinterest board">
+      <img class="container-decor decor-bottom" src="botwebsitedesign.png" alt="">
+      <p class="pinterest-label">๋࣭⭑angelic kitties ๋࣭⭑</p>
+      <div class="pinterest-wrap">
+        <div class="pinterest-board">
+          <a id="pinterestBoard" data-pin-do="embedBoard" href="https://ru.pinterest.com/crastifald/kitty/"></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="credit">made by me ♡</div>
+  </main>
+
+  <script>
+    const avatarButton = document.getElementById('avatarToggle');
+    const avatarImage = avatarButton.querySelector('img');
+    const primaryAvatar = 'avatar.png';
+    const secondaryAvatar = 'avatar-switch.png';
+
+    const audioProbe = document.createElement('audio');
+    const avatarSwitchSound = new Audio(
+      audioProbe.canPlayType('audio/ogg; codecs="vorbis"')
+        ? 'avatar-switch.ogg'
+        : 'avatar-switch.mp3'
+    );
+    avatarSwitchSound.preload = 'auto';
+    avatarSwitchSound.volume = 0.22;
+
+    let avatarState = 'primary';
+    let returnLocked = false;
+
+    function configurePinterestBoard() {
+      const board = document.getElementById('pinterestBoard');
+      const width = Math.min(window.innerWidth - 32, 760);
+      board.setAttribute('data-pin-board-width', String(Math.max(240, Math.round(width))));
+      board.setAttribute('data-pin-scale-height', window.innerWidth <= 640 ? '210' : '260');
+      board.setAttribute('data-pin-scale-width', window.innerWidth <= 640 ? '58' : '80');
+    }
+
+    function preloadImage(src) {
+      const img = new Image();
+      img.src = src;
+    }
+
+    async function playSwitchSound() {
+      try {
+        avatarSwitchSound.pause();
+        avatarSwitchSound.currentTime = 0;
+        const playPromise = avatarSwitchSound.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          await playPromise;
+        }
+      } catch (e) {
+        returnLocked = false;
+      }
+    }
+
+    avatarButton.addEventListener('click', async () => {
+      if (avatarState === 'secondary' && returnLocked) return;
+
+      if (avatarState === 'primary') {
+        avatarImage.src = secondaryAvatar;
+        avatarState = 'secondary';
+        returnLocked = true;
+        await playSwitchSound();
+        if (avatarSwitchSound.ended || avatarSwitchSound.paused) {
+          returnLocked = false;
+        }
+        return;
+      }
+
+      avatarImage.src = primaryAvatar;
+      avatarState = 'primary';
+    });
+
+    avatarSwitchSound.addEventListener('ended', () => { returnLocked = false; });
+    avatarSwitchSound.addEventListener('error', () => { returnLocked = false; });
+    avatarSwitchSound.addEventListener('abort', () => { returnLocked = false; });
+
+    preloadImage(primaryAvatar);
+    preloadImage(secondaryAvatar);
+    configurePinterestBoard();
+    window.addEventListener('resize', configurePinterestBoard);
+  </script>
+  <script defer src="https://assets.pinterest.com/js/pinit.js"></script>
+</body>
+</html>
